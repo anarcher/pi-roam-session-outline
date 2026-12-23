@@ -1,0 +1,7 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "anarcher.session-outline",
+	"version": "0.1.0",
+	"title": "Session outline",
+	"description": "An outline of a session's questions beside its transcript, with bookmarks of messages and passages: press one to go there."
+}

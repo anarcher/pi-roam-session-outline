@@ -1,0 +1,119 @@
+/* The outline pane: its tabs over the list, each row a link and its bookmark button. */
+
+/* As tall as the view it is in, never as its rows (the view would grow and scroll the tabs away). */
+.pane {
+	display: flex;
+	flex: 1 1 0;
+	flex-direction: column;
+	height: 0;
+	min-height: 0;
+	background: var(--semantic-color-background-canvas);
+}
+
+.tabs {
+	flex: none;
+	padding: var(--semantic-dimension-space-padding-x-small) var(--semantic-dimension-space-padding-medium) 0;
+}
+
+.list {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	padding: var(--semantic-dimension-space-padding-x-small);
+}
+
+.note {
+	padding: var(--semantic-dimension-space-padding-small);
+	font: var(--semantic-typography-ui-secondary);
+	color: var(--semantic-color-text-secondary);
+}
+
+.note p {
+	margin: 0 0 var(--semantic-dimension-space-gap-small);
+}
+
+.rows {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.row {
+	display: flex;
+	align-items: flex-start;
+	border-radius: var(--semantic-dimension-radius-small);
+}
+
+.row:hover,
+.row:focus-within {
+	background: var(--semantic-color-background-fill-ghost-neutral-hover);
+}
+
+.link {
+	display: flex;
+	flex: 1 1 auto;
+	gap: var(--semantic-dimension-space-gap-small);
+	min-width: 0;
+	padding: var(--semantic-dimension-space-padding-x-small);
+	border-radius: inherit;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	text-decoration: none;
+}
+
+.number {
+	flex: none;
+	min-width: 1.5em;
+	color: var(--semantic-color-text-secondary);
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+}
+
+.title,
+.passage {
+	display: -webkit-box;
+	min-width: 0;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
+
+.passage {
+	padding-inline-start: var(--semantic-dimension-space-padding-x-small);
+	border-inline-start: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-primary);
+}
+
+.mark {
+	flex: none;
+}
+
+/* On a pointer that can rest, a row not bookmarked shows its button when it is used. */
+@media (hover: hover) {
+	.row:not(:hover, :focus-within) .mark[aria-pressed="false"] {
+		opacity: 0;
+	}
+}
+
+/* A finger's target: the row's height. */
+@media (pointer: coarse) {
+	.row {
+		align-items: stretch;
+	}
+
+	.link {
+		align-items: center;
+		min-height: var(--semantic-dimension-size-x-large);
+	}
+
+	.mark {
+		align-self: center;
+		min-block-size: var(--semantic-dimension-size-x-large);
+		min-inline-size: var(--semantic-dimension-size-x-large);
+	}
+}
+
+/* The passage a bookmark went to (`passage.ts`). */
+::highlight(anarcher-session-outline) {
+	background-color: var(--semantic-color-background-fill-secondary-warning);
+}
