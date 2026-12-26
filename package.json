@@ -1,6 +1,8 @@
 {
 	"name": "pi-roam-session-outline",
 	"version": "0.1.0",
+	"license": "MIT",
+	"repository": "github:anarcher/pi-roam-session-outline",
 	"type": "module",
 	"exports": {
 		"./web": "./contract.web.ts"

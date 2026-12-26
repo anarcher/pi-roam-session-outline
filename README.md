@@ -8,6 +8,16 @@ its place in the conversation.
 - **Bookmarks**: questions, whole answers, and passages of an answer. They are yours alone and follow you to every
   browser you sign in on.
 
+## Install
+
+Needs Pi Roam 1.10.0 or newer.
+
+```sh
+pi-roam plugin install git:github.com/anarcher/pi-roam-session-outline
+```
+
+Or on the Plugins page: Add plugin, with `git:github.com/anarcher/pi-roam-session-outline` as the source.
+
 ## Use
 
 - **Open it**: press `+` after a session's tabs and choose Outline, or run "Open the outline" from the command menu.
@@ -41,4 +51,7 @@ PI_ROAM_BROWSER_TESTS=1 CHROMIUM_BIN="/Applications/Google Chrome.app/Contents/M
 ```
 
 The last one also runs the browser tests, on a server of their own.
-`@earendil-works/pi-roam` is not on npm yet, so `npm install` can't resolve it (`pi:writing-plugins`, step 10).
+
+## License
+
+[MIT](LICENSE). The icons in `icons.tsx` are Google Material Symbols (Apache-2.0).
